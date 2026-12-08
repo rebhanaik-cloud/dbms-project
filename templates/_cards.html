@@ -1,0 +1,12 @@
+<div class="grid">
+{% for e in events %}
+  <a class="card" href="{{ url_for('event_detail', event_id=e.event_id) }}">
+    <span class="tag">{{ e.category_name }}</span>
+    <h3>{{ e.title }}</h3>
+    <p>{{ e.event_date.strftime('%d %b %Y') }} · {{ e.venue_name }}</p>
+    <p class="seats">{% if e.status != 'Open' %}Registration closed{% elif e.seats_left > 0 %}{{ e.seats_left }} seats left{% else %}Full{% endif %}</p>
+  </a>
+{% else %}
+  <p>No events found.</p>
+{% endfor %}
+</div>

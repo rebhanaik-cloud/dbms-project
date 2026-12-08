@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin dashboard</h1>
+<div class="grid">
+  <div class="card stat"><b>{{ stats.students }}</b>Students</div>
+  <div class="card stat"><b>{{ stats.events }}</b>Events</div>
+  <div class="card stat"><b>{{ stats.bookings }}</b>Confirmed bookings</div>
+</div>
+<h2>Participation by category</h2>
+{% set top = (by_category|map(attribute='total')|max) or 1 %}
+{% for c in by_category %}
+<div class="bar-row"><span>{{ c.category_name }}</span>
+  <div class="bar"><i style="width: {{ 100 * c.total / top }}%"></i></div><b>{{ c.total }}</b></div>
+{% endfor %}
+<h2>Events</h2>
+<a class="btn" href="{{ url_for('event_form') }}">+ New event</a>
+<div class="table-wrap"><table>
+  <tr><th>Title</th><th>Date</th><th>Booked</th><th>Status</th><th>Actions</th></tr>
+  {% for e in events %}
+  <tr>
+    <td>{{ e.title }}</td><td>{{ e.event_date.strftime('%d %b %Y') }}</td>
+    <td>{{ e.booked }} / {{ e.max_seats }}</td><td>{{ e.status }}</td>
+    <td class="actions">
+      <a href="{{ url_for('participants', event_id=e.event_id) }}">Participants</a>
+      <a href="{{ url_for('event_form', event_id=e.event_id) }}">Edit</a>
+      <form method="post" action="{{ url_for('delete_event', event_id=e.event_id) }}" data-confirm="Delete this event and its registrations?">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><button class="link danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

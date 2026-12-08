@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ event.title }}: {{ rows|length }} participants</h1>
+<div class="table-wrap"><table>
+  <tr><th>Roll no</th><th>Name</th><th>Email</th><th>Department</th><th>Registered at</th></tr>
+  {% for r in rows %}<tr><td>{{ r.roll_no }}</td><td>{{ r.full_name }}</td><td>{{ r.email }}</td><td>{{ r.department_name }}</td><td>{{ r.registered_at }}</td></tr>
+  {% else %}<tr><td colspan="5">No registrations yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

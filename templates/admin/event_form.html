@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+{% set f = request.form %}
+<form class="panel form" method="post">
+  <h1>{{ 'Edit event' if event else 'New event' }}</h1>
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Title <input name="title" maxlength="150" required value="{{ f.get('title', event.title if event else '') }}"></label>
+  <label>Description <textarea name="description" rows="3" required>{{ f.get('description', event.description if event else '') }}</textarea></label>
+  <label>Category <select name="category_id">
+    {% for c in categories %}<option value="{{ c.category_id }}" {% if f.get('category_id', (event.category_id if event else '')|string) == c.category_id|string %}selected{% endif %}>{{ c.category_name }}</option>{% endfor %}
+  </select></label>
+  <label>Venue <select name="venue_id">
+    {% for v in venues %}<option value="{{ v.venue_id }}" {% if f.get('venue_id', (event.venue_id if event else '')|string) == v.venue_id|string %}selected{% endif %}>{{ v.venue_name }} (max {{ v.capacity }})</option>{% endfor %}
+  </select></label>
+  <label>Date <input type="date" name="event_date" required value="{{ f.get('event_date', event.event_date if event else '') }}"></label>
+  <label>Start time <input type="time" name="start_time" required value="{{ f.get('start_time', start) }}"></label>
+  <label>Seats <input type="number" name="max_seats" min="1" required value="{{ f.get('max_seats', event.max_seats if event else '') }}"></label>
+  <label>Status <select name="status">
+    {% for s in ['Open','Closed','Cancelled'] %}<option {% if f.get('status', event.status if event else 'Open') == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select></label>
+  <button class="btn">Save</button>
+</form>
+{% endblock %}

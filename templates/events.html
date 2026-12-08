@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Upcoming events</h1>
+<form class="filters" method="get">
+  <input name="q" value="{{ search }}" placeholder="Search by title">
+  <select name="category">
+    <option value="">All categories</option>
+    {% for c in categories %}<option value="{{ c.category_id }}" {% if category == c.category_id|string %}selected{% endif %}>{{ c.category_name }}</option>{% endfor %}
+  </select>
+  <button class="btn">Search</button>
+</form>
+{% include "_cards.html" %}
+{% endblock %}

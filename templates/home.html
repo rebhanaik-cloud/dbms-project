@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Discover. Register. Experience.</h1>
+  <p>Every campus event in one place.</p>
+  <a class="btn" href="{{ url_for('events') }}">Browse events</a>
+</section>
+<h2>Coming up next</h2>
+{% include "_cards.html" %}
+{% endblock %}

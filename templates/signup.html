@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="panel form" method="post">
+  <h1>Create student account</h1>
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Full name <input name="full_name" maxlength="100" required></label>
+  <label>Roll number <input name="roll_no" maxlength="20" required></label>
+  <label>Email <input type="email" name="email" maxlength="120" required></label>
+  <label>Password <input type="password" name="password" minlength="6" required></label>
+  <label>Department <select name="department_id">
+    {% for d in departments %}<option value="{{ d.department_id }}">{{ d.department_name }}</option>{% endfor %}
+  </select></label>
+  <label>Year <select name="study_year"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+  <button class="btn">Sign up</button>
+</form>
+{% endblock %}
